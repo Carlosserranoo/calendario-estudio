@@ -1,4 +1,4 @@
-const CACHE='estudio-v6';
+const CACHE='estudio-v7';
 const ASSETS=['./index.html','./manifest.webmanifest','./icon.svg','./sync.js','./firebase-config.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k!==CACHE&&k.startsWith('estudio-')).map(k=>caches.delete(k)));await self.clients.claim()})()));
